@@ -24,12 +24,6 @@ fun FileSelectionArea(
     Column(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text(
-            "文件选择",
-            style = MaterialTheme.typography.h6.copy(fontSize = 18.sp),
-            modifier = Modifier.padding(bottom = 4.dp)
-        )
-
         Button(
             onClick = {
                 val fileDialog = FileDialog(Frame(), "选择文件", FileDialog.LOAD).apply {
