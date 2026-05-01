@@ -35,6 +35,13 @@
 
 - JDK 17+
 
+### 依赖
+``
+implementation("com.markitdown:markitdown-java:1.0.0-SNAPSHOT")
+``
+项目依赖了第三方包[markitdown](https://github.com/DuanYan007/markitdown)，
+请通过mvn clean install命令install到本地maven仓库,项目将通过mavenLocal的方式引入依赖
+
 ### 运行
 
 ```bash
