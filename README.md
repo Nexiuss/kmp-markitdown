@@ -1,4 +1,9 @@
 # kmp-markitdown
+<div align="center">
+
+[![Kotlin](https://img.shields.io/badge/Kotlin-Multiplatform-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/docs/multiplatform.html)
+[![Compose](https://img.shields.io/badge/Jetpack-Compose-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/develop/ui/compose)
+</div>
 
 基于 Kotlin Multiplatform + Compose Multiplatform 构建的桌面端文档转 Markdown 工具，借助 [markitdown-java](https://github.com/nexius-dev/markitdown-java) 引擎，支持将多种常见文档格式批量转换为 Markdown。
 
