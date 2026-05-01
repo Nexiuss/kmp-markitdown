@@ -1,27 +1,73 @@
-This is a Kotlin Multiplatform project targeting Desktop (JVM).
+# kmp-markitdown
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-    folder is the appropriate location.
+基于 Kotlin Multiplatform + Compose Multiplatform 构建的桌面端文档转 Markdown 工具，借助 [markitdown-java](https://github.com/nexius-dev/markitdown-java) 引擎，支持将多种常见文档格式批量转换为 Markdown。
 
-### Build and Run Desktop (JVM) Application
+## 技术栈
 
-To build and run the development version of the desktop app, use the run configuration from the run widget
-in your IDE’s toolbar or run it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:run
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:run
-  ```
+| 组件 | 版本 |
+|------|------|
+| Kotlin | 2.3.20 |
+| Compose Multiplatform | 1.10.3 |
+| Compose Hot Reload | 1.0.0 |
+| Material3 | 1.10.0-alpha05 |
+| kotlinx-coroutines | 1.10.2 |
 
----
+## 功能特性
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+- **多格式支持**：PDF、Word（DOCX/DOC）、PPT（PPTX/PPT）、Excel（XLSX/XLS）、HTML、TXT、图片、ZIP
+- **批量转换**：支持同时选择多个文件，一键批量处理
+- **灵活选项**：
+  - 是否包含图片
+  - 是否包含表格
+  - 是否启用 OCR
+  - PDF 密码支持
+- **原生打包**：支持生成 DMG（macOS）、MSI（Windows）、DEB（Linux）安装包
+- **开发热重载**：集成 Compose Hot Reload，提升开发体验
+
+## 快速开始
+
+### 环境要求
+
+- JDK 17+
+
+### 运行
+
+```bash
+./gradlew :composeApp:
+```
+### 开发模式（热重载）
+
+```bash
+./gradlew :composeApp:runHot
+```
+
+### 打包
+```bash
+## 生成对应平台的安装包（DMG / MSI / DEB）
+./gradlew :composeApp:packageDistributionForCurrentOS
+```
+
+## 项目结构
+```tree
+kmp-markitdown/
+├── composeApp/ # 主应用程序模块
+│ └── src/jvmMain/kotlin/
+│ └── com/nexius/markitdown/ 
+│ ├── main.kt # 程序入口
+│ ├── App.kt # 根 Compose 组件
+│ ├── Doc2MdPage.kt # 主界面面板
+│ ├── FileSelectionArea.kt # 文件选择组件
+│ ├── MarkitdownEngineFactory.kt # 转换引擎工厂
+│ └── ConvertSettings.kt # 转换配置数据类
+├── gradle/
+│ └── libs.versions.toml # 版本目录
+├── build.gradle.kts # 根项目构建配置
+└── settings.gradle.kts # 项目设置
+```
+
+## 核心模块说明
+
+- **`MarkitdownEngineFactory`**：注册并管理所有文档转换器（PDF、Word、PPT、Excel、HTML、图片等），并负责将 UI 配置映射为引擎选项。
+- **`Doc2MdPage`**：主界面，包含文件选择、转换选项、执行按钮和实时日志输出。
+- **`FileSelectionArea`**：基于 AWT `FileDialog` 的多文件选择组件，展示已选文件列表。
+
